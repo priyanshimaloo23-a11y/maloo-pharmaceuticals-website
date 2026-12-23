@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Maloo Pharmaceuticals</title>
+  <meta name="description" content="Wholesale medicine supply for chemists and stockists, and super stockist services for medicine companies.">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="logo.png" alt="Maloo Group, home" width="106" height="70"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="services.html" aria-current="page">Services</a></li>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-title">
+      <h1>Services</h1>
+      <p class="lead">Tell us who you are, and we'll show what applies to you.</p>
+      <!-- script.js shows one list at a time when a button is pressed -->
+      <div class="switch" hidden>
+        <button type="button" data-show="wholesale" aria-pressed="true">I run a chemist shop or stockist firm</button>
+        <button type="button" data-show="super-stockist" aria-pressed="false">I represent a medicine company</button>
+      </div>
+    </section>
+
+    <section class="block service-group" id="wholesale">
+      <h2>Wholesale supply</h2>
+      <ul class="service-list">
+          <li><h3>Order booking</h3><p>We take orders from the market and from stockists, then process and supply them.</p></li>
+          <li><h3>Dispatch and delivery</h3><p>Goods are packed, sent out and delivered on schedule.</p></li>
+          <li><h3>Expired and damaged goods</h3><p>We replace expired, broken or short goods and settle claims within the set time.</p></li>
+          <li><h3>Credit periods</h3><p>Stockists can get credit, following each company's norms.</p></li>
+          <li><h3>Company offers</h3><p>We pass on the promotions, samples and display material that companies provide.</p></li>
+          <li><h3>Complaints</h3><p>We respond to a complaint as soon as we receive it.</p></li>
+      </ul>
+    </section>
+
+    <section class="block service-group" id="super-stockist">
+      <h2>Super stockist</h2>
+      <ul class="service-list">
+          <li><h3>Storage</h3><p>Safe, organised storage that meets each company's requirements.</p></li>
+          <li><h3>Stock investment</h3><p>We invest in company stock through deposits, following company norms.</p></li>
+          <li><h3>Stock checks</h3><p>Stock is physically counted at regular intervals and matched with records.</p></li>
+          <li><h3>Billing and accounts</h3><p>We handle invoices, billing and debit notes, and keep the records the law requires.</p></li>
+          <li><h3>Payments</h3><p>We collect payments from stockists and pay the companies.</p></li>
+          <li><h3>Sales reports</h3><p>Companies can ask for primary sales, secondary sales and market feedback.</p></li>
+          <li><h3>Field team support</h3><p>We stay in regular contact with companies and their field staff.</p></li>
+          <li><h3>Trained staff</h3><p>Our team learns each company's systems and processes.</p></li>
+          <li><h3>Clean godown</h3><p>Regular cleaning, housekeeping and periodic pest control.</p></li>
+      </ul>
+    </section>
+
+    <section class="call-band">
+      <h2>Need stock, or a distributor in Chhattisgarh?</h2>
+      <a class="button button-light" href="contact.html">Send an enquiry</a>
+    </section>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="site-footer">
+    <div>
+      <h2>Maloo Pharmaceuticals</h2>
+      <p>Wholesaler and super stockist, Raipur</p>
+    </div>
+    <address>
+      15, New Medical Complex, near New Dental College,<br>
+      G. E. Road, Raipur, Chhattisgarh 492001
+    </address>
+    <p>
+      <a href="tel:+919301611111">93016 11111</a><br>
+      <a href="tel:+919425205102">94252 05102</a><br>
+      <a href="mailto:info@maloopharma.com">info@maloopharma.com</a>
+    </p>
+    <p class="footer-note">We supply the medicine trade only. Medicines are not sold to patients through this website. Website designed by Priyanshi Maloo as a student project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

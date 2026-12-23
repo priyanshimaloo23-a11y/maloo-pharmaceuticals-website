@@ -1,0 +1,453 @@
+/* ==================================================
+   1. COLOURS AND FONTS
+   The crimson and near-black come from the firm's logo.
+   ================================================== */
+:root {
+  --crimson: #a81e3f;
+  --crimson-dark: #7d1430;
+  --blush: #f9ecef;
+  --ink: #26231f;
+  --ink-soft: #5c5650;
+  --line: #ddd5d2;
+  --white: #ffffff;
+
+  --heading: "Anek Latin", Arial, sans-serif;
+  --body: "Hind", Arial, sans-serif;
+
+  /* Same side spacing for every block. Grows on wide screens. */
+  --side: max(5vw, calc((100vw - 1160px) / 2));
+}
+
+/* ==================================================
+   2. BASE STYLES
+   ================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+body {
+  background: var(--white);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 700;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+h1 { font-size: clamp(2.7rem, 6vw, 4.9rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 3.2vw, 2.5rem); letter-spacing: -0.01em; }
+h3 { font-size: 1.35rem; font-weight: 600; }
+
+ul, ol { list-style: none; }
+address { font-style: normal; }
+[hidden] { display: none !important; }
+
+a { color: var(--crimson); text-underline-offset: 4px; }
+a:hover { color: var(--crimson-dark); text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.lead {
+  max-width: 40rem;
+  font-size: 1.25rem;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--white);
+}
+
+/* ==================================================
+   3. HEADER AND MENU
+   ================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem var(--side);
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand img { display: block; }
+
+.menu ul { display: flex; gap: 2rem; }
+
+.menu a {
+  display: block;
+  padding: 0.4rem 0;
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.menu a:hover,
+.menu a[aria-current="page"] {
+  color: var(--crimson);
+  border-bottom-color: var(--crimson);
+}
+
+.menu-button { display: none; }
+
+/* ==================================================
+   4. BUTTONS
+   ================================================== */
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  background: var(--crimson);
+  color: var(--white);
+  border: 2px solid var(--crimson);
+  border-radius: 6px;
+  font: 600 1.05rem var(--body);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.button:hover {
+  background: var(--crimson-dark);
+  border-color: var(--crimson-dark);
+  color: var(--white);
+}
+
+.button-outline { background: transparent; color: var(--crimson); }
+
+.button-light {
+  background: var(--white);
+  border-color: var(--white);
+  color: var(--crimson);
+}
+
+.button-light:hover {
+  background: var(--blush);
+  border-color: var(--blush);
+  color: var(--crimson-dark);
+}
+
+.button-row { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+/* ==================================================
+   5. HOME PAGE
+   ================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 4rem;
+  align-items: end;
+  padding: 4rem var(--side) 0;
+  background: var(--blush);
+}
+
+.hero-text { padding-bottom: 5rem; align-self: center; }
+
+.hero-text p {
+  max-width: 33rem;
+  margin: 1.5rem 0 2rem;
+  font-size: 1.25rem;
+}
+
+.rack { display: block; width: 100%; }
+
+.block { padding: 5rem var(--side) 0; }
+.block > h2 { margin-bottom: 1rem; }
+
+/* The supply chain: a line runs behind four steps. */
+.chain {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.chain::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--crimson);
+}
+
+.chain li {
+  position: relative; /* sits above the line */
+  padding: 1.3rem 1.4rem;
+  background: var(--white);
+  border: 2px solid var(--crimson);
+  border-radius: 6px;
+}
+
+.chain p { margin-top: 0.3rem; line-height: 1.4; }
+
+.chain .chain-us {
+  padding: 2.4rem 2rem;
+  background: var(--crimson);
+  color: var(--white);
+}
+
+.chain-us h3 { font-size: 1.9rem; }
+
+.two-ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.way {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 2.5rem;
+  background: var(--blush);
+  border-radius: 6px;
+}
+
+.way a { margin-top: auto; padding-top: 0.8rem; font-weight: 600; }
+.way .who { color: var(--crimson); font-weight: 600; }
+.way-dark { background: var(--ink); color: var(--white); }
+.way-dark a, .way-dark .who { color: #f3b9c6; }
+.way-dark a:hover { color: var(--white); }
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 1.5rem 4rem;
+}
+
+.split .lead { margin-bottom: 1rem; }
+
+.call-band {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 6rem;
+  padding: 3.5rem var(--side);
+  background: var(--crimson);
+  color: var(--white);
+}
+
+/* ==================================================
+   6. INNER PAGES
+   ================================================== */
+.page-title {
+  padding: 4rem var(--side) 3.5rem;
+  background: var(--blush);
+}
+
+.page-title h1 { max-width: 18ch; font-size: clamp(2.5rem, 5vw, 4rem); }
+.page-title .lead { margin-top: 1rem; }
+
+/* About: the story, with a line joining each stage */
+.story li {
+  position: relative;
+  max-width: 46rem;
+  padding: 0 0 3rem 3rem;
+  border-left: 4px solid var(--crimson);
+}
+
+.story li:last-child { padding-bottom: 0; }
+
+.story li::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: 0.3rem;
+  width: 24px;
+  height: 24px;
+  background: var(--white);
+  border: 4px solid var(--crimson);
+  border-radius: 50%;
+}
+
+.story p { margin-top: 0.6rem; }
+
+.people { display: flex; flex-wrap: wrap; gap: 1rem 4rem; }
+.people dt { font: 600 1.35rem var(--heading); }
+.people dd { color: var(--ink-soft); }
+.plain-list li { margin-bottom: 0.7rem; }
+
+/* Services */
+.switch { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+
+.switch button {
+  padding: 0.75rem 1.3rem;
+  background: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--line);
+  border-radius: 6px;
+  font: 500 1.05rem var(--body);
+  cursor: pointer;
+}
+
+.switch button:hover { border-color: var(--crimson); }
+
+.switch button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--white);
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 0 3rem;
+  margin-top: 1rem;
+}
+
+.service-list li { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.service-list p { margin-top: 0.4rem; color: var(--ink-soft); }
+
+/* Companies */
+.search { display: block; max-width: 26rem; margin-top: 1.8rem; font-weight: 600; }
+.search input { margin-top: 0.4rem; }
+
+.company-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0 3rem;
+}
+
+.company-list li {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  font: 600 1.35rem var(--heading);
+}
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 4rem;
+  align-items: start;
+  padding-bottom: 6rem;
+}
+
+.contact-details h2 { margin: 2.2rem 0 0.5rem; font-size: 1.5rem; }
+.contact-details h2:first-child { margin-top: 0; }
+.big-link { font: 700 2rem/1.35 var(--heading); }
+
+.enquiry { padding: 2.2rem; background: var(--blush); border-radius: 6px; }
+.field { margin-top: 1.1rem; }
+.field label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid #8f8580;
+  border-radius: 6px;
+  font: 400 1.05rem var(--body);
+}
+
+[aria-invalid="true"] { border: 2px solid var(--crimson); }
+.error { margin-top: 0.3rem; color: var(--crimson-dark); font-weight: 500; }
+.enquiry .button { margin-top: 1.5rem; }
+.hint { margin-top: 0.8rem; color: var(--ink-soft); font-size: 1rem; }
+
+/* ==================================================
+   7. FOOTER
+   ================================================== */
+.site-footer {
+  display: grid;
+  grid-template-columns: 1.2fr 1.4fr 1fr;
+  gap: 2rem 3rem;
+  padding: 3.5rem var(--side) 2.5rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.site-footer h2 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+.site-footer a { color: var(--white); }
+
+.footer-note {
+  grid-column: 1 / -1;
+  padding-top: 1.5rem;
+  border-top: 1px solid #55504a;
+  color: #cfc8c3;
+  font-size: 1rem;
+}
+
+/* ==================================================
+   8. TABLETS AND PHONES
+   ================================================== */
+@media (max-width: 860px) {
+  .menu-button {
+    display: block;
+    padding: 0.5rem 1.1rem;
+    background: var(--white);
+    color: var(--crimson);
+    border: 2px solid var(--crimson);
+    border-radius: 6px;
+    font: 600 1.05rem var(--body);
+  }
+
+  .menu {
+    display: none; /* script.js adds .open when Menu is pressed */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.5rem 5vw 1.2rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu.open { display: block; }
+  .menu ul { flex-direction: column; gap: 0; }
+  .menu a { padding: 0.8rem 0; border-bottom: 1px solid var(--line); }
+
+  .hero,
+  .two-ways,
+  .split,
+  .contact-grid,
+  .site-footer { grid-template-columns: 1fr; }
+
+  .hero { gap: 0; padding-top: 3rem; }
+  .hero-text { padding-bottom: 2.5rem; }
+  .rack { max-width: 460px; margin: 0 auto; }
+  .contact-grid { gap: 3rem; }
+  .block { padding-top: 4rem; }
+
+  .chain { grid-template-columns: 1fr; }
+  .chain::before { left: 2rem; right: auto; top: 0; bottom: 0; width: 4px; height: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | Maloo Pharmaceuticals</title>
+  <meta name="description" content="Phone, email, addresses and enquiry form for Maloo Pharmaceuticals, Raipur.">
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@600;700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER: the same on every page -->
+  <header class="site-header">
+    <a class="brand" href="index.html"><img src="logo.png" alt="Maloo Group, home" width="106" height="70"></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="companies.html">Companies</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+
+    <section class="page-title">
+      <h1>Contact us</h1>
+      <p class="lead">For orders, call us. For everything else, use the form.</p>
+    </section>
+
+    <section class="block contact-grid">
+      <div class="contact-details">
+        <h2>Phone and email</h2>
+        <p>
+          <a class="big-link" href="tel:+919301611111">93016 11111</a><br>
+          <a class="big-link" href="tel:+919425205102">94252 05102</a><br>
+          <a href="mailto:info@maloopharma.com">info@maloopharma.com</a>
+        </p>
+
+        <h2>City office</h2>
+        <address>15, New Medical Complex, near New Dental College, G. E. Road, Raipur, Chhattisgarh 492001</address>
+        <p><a href="https://www.google.com/maps/search/?api=1&amp;query=Maloo+Pharmaceuticals+New+Medical+Complex+Raipur" target="_blank" rel="noopener">Open in Google Maps</a></p>
+
+        <h2>Distribution centre</h2>
+        <address>NDA Tower, behind Himalayan Height, near Vardhaman Nagar, Deopuri, Raipur</address>
+      </div>
+
+      <form id="enquiry-form" class="enquiry" novalidate>
+        <h2>Send an enquiry</h2>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" autocomplete="name" required>
+          <p class="error" id="name-error" hidden>Enter your name.</p>
+        </div>
+        <div class="field">
+          <label for="firm">Shop or company name</label>
+          <input id="firm" name="firm" autocomplete="organization" required>
+          <p class="error" id="firm-error" hidden>Enter your shop or company name.</p>
+        </div>
+        <div class="field">
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          <p class="error" id="phone-error" hidden>Enter a 10-digit mobile number.</p>
+        </div>
+        <div class="field">
+          <label for="type">I am a</label>
+          <select id="type" name="type">
+            <option>Chemist</option>
+            <option>Stockist</option>
+            <option>Medicine company</option>
+            <option>Hospital or clinic</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">What do you need?</label>
+          <textarea id="message" name="message" rows="4" required></textarea>
+          <p class="error" id="message-error" hidden>Tell us what you need.</p>
+        </div>
+        <button class="button" type="submit">Write email</button>
+        <p class="hint">This opens your email app with the message filled in. Press send there.</p>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- FOOTER: the same on every page -->
+  <footer class="site-footer">
+    <div>
+      <h2>Maloo Pharmaceuticals</h2>
+      <p>Wholesaler and super stockist, Raipur</p>
+    </div>
+    <address>
+      15, New Medical Complex, near New Dental College,<br>
+      G. E. Road, Raipur, Chhattisgarh 492001
+    </address>
+    <p>
+      <a href="tel:+919301611111">93016 11111</a><br>
+      <a href="tel:+919425205102">94252 05102</a><br>
+      <a href="mailto:info@maloopharma.com">info@maloopharma.com</a>
+    </p>
+    <p class="footer-note">We supply the medicine trade only. Medicines are not sold to patients through this website. Website designed by Priyanshi Maloo as a student project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
